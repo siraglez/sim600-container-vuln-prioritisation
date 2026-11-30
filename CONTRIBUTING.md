@@ -5,7 +5,7 @@
 1. Accept the GitHub invitation to the repository (check your e-mail or github.com/notifications).
 2. Clone it:
    ```bash
-   git clone https://github.com/<owner>/sim600-container-vuln-prioritisation.git
+   git clone https://github.com/siraglez/sim600-container-vuln-prioritisation.git
    cd sim600-container-vuln-prioritisation
    ```
 3. Create the Python environment:
