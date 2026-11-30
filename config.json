@@ -1,0 +1,8 @@
+{
+  "snapshot_date": "2026-12-08",
+  "platform": "linux/amd64",
+  "scanners": ["trivy", "grype", "scout"],
+  "criteria": ["cvss", "epss", "cvss7_epss"],
+  "cvss_threshold": 7.0,
+  "top_k": [10, 20]
+}
