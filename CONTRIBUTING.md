@@ -39,7 +39,7 @@ git commit -m "B: add EPSS download script"
 git push
 ```
 
-When a piece of work is ready, open a **pull request** from your branch to `main` on GitHub and ask one other member to review it. Merge after the review.
+When a piece of work is ready, open a **pull request** from your branch to `main` on GitHub. **Sira (@siraglez) is the code owner and reviews and approves every pull request** (see `CODEOWNERS`); the pull request can be merged once she has approved it. Sira's own pull requests are reviewed by Nishan or Sabin.
 
 **Commit messages:** start with your block letter (`A:`, `B:`, `C:`) and say what changed.
 
