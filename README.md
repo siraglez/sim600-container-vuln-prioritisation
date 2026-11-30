@@ -17,9 +17,9 @@ Block C  findings + results → results/overlap.csv, results/cve_counts.csv, fig
 
 | Block | Owner | Folder / scripts |
 | --- | --- | --- |
-| A – Scanning & data collection | TBD | `scripts/a*_*.py` |
+| A – Scanning & data collection | Nishan | `scripts/a*_*.py` |
 | B – Enrichment & prioritisation | Sira | `scripts/b*_*.py` |
-| C – Overlap, results & integration | TBD | `scripts/c*_*.py` |
+| C – Overlap, results & integration | Sabin | `scripts/c*_*.py` |
 
 ## Repository structure
 
