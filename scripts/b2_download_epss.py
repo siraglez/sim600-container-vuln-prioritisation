@@ -1,7 +1,8 @@
 """B2 – Download EPSS scores for the snapshot date.
 
 Method 1 (default): the daily file with scores for all CVEs
-  https://epss.cyentia.com/epss_scores-YYYY-MM-DD.csv.gz
+  https://epss.empiricalsecurity.com/epss_scores-YYYY-MM-DD.csv.gz
+  (older domain epss.cyentia.com tried as a fallback)
 Method 2 (fallback or --api): the FIRST API for the CVEs in the findings file
   https://api.first.org/data/v1/epss?cve=CVE-A,CVE-B&date=YYYY-MM-DD
 
@@ -20,14 +21,27 @@ import requests
 
 from common import DATA, RAW, default_findings, load_config, load_cve_list
 
-BULK_URL = "https://epss.cyentia.com/epss_scores-{date}.csv.gz"
+BULK_URLS = [
+    "https://epss.empiricalsecurity.com/epss_scores-{date}.csv.gz",
+    "https://epss.cyentia.com/epss_scores-{date}.csv.gz",
+]
 API_URL = "https://api.first.org/data/v1/epss"
 BATCH = 100  # CVEs per API request
 
 
 def from_bulk(date: str) -> pd.DataFrame:
-    r = requests.get(BULK_URL.format(date=date), timeout=120)
-    r.raise_for_status()
+    r, errors = None, []
+    for url in BULK_URLS:
+        try:
+            r = requests.get(url.format(date=date), timeout=120)
+            r.raise_for_status()
+            print(f"Downloaded {url.format(date=date)}")
+            break
+        except Exception as e:
+            errors.append(f"{url.format(date=date)}: {e}")
+            r = None
+    if r is None:
+        raise RuntimeError("; ".join(errors))
     (RAW / "epss").mkdir(parents=True, exist_ok=True)
     (RAW / "epss" / f"epss_scores-{date}.csv.gz").write_bytes(r.content)
     text = gzip.decompress(r.content).decode("utf-8")
