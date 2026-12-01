@@ -40,17 +40,25 @@ def extract_cvss(nvd_json: dict) -> dict:
     return {"cvss_v3": None, "cvss_version": None, "cvss_severity": None}
 
 
-def fetch(cve: str, api_key: str | None) -> dict:
+def fetch(cve: str, api_key: str | None) -> dict | None:
+    """Download one CVE from NVD. Retries on rate limits, timeouts and connection
+    errors; returns None if NVD still fails, so the run can continue."""
     headers = {"apiKey": api_key} if api_key else {}
     for attempt in range(5):
-        r = requests.get(API_URL, params={"cveId": cve}, headers=headers, timeout=60)
+        try:
+            r = requests.get(API_URL, params={"cveId": cve}, headers=headers, timeout=60)
+        except (requests.Timeout, requests.ConnectionError) as e:
+            print(f"  {cve}: {type(e).__name__}, retrying ({attempt + 1}/5)")
+            time.sleep(10 * (attempt + 1))
+            continue
         if r.status_code == 200:
             return r.json()
-        if r.status_code in (403, 429, 503):  # rate limited or busy: wait and retry
+        if r.status_code in (403, 429, 500, 502, 503, 504):  # rate limited or busy
             time.sleep(10 * (attempt + 1))
             continue
         r.raise_for_status()
-    raise RuntimeError(f"NVD kept refusing {cve}")
+    print(f"  {cve}: NVD failed 5 times, skipped (rerun the script later to retry)")
+    return None
 
 
 def main():
@@ -66,12 +74,19 @@ def main():
 
     CACHE.mkdir(parents=True, exist_ok=True)
     cves = load_cve_list(args.findings)
-    rows = []
+    print(f"{len(cves)} CVEs, {sum((CACHE / f'{c}.json').exists() for c in cves)} already cached; "
+          f"API key: {'yes' if api_key else 'NO'}")
+    rows, skipped = [], []
     for i, cve in enumerate(cves, 1):
         path = CACHE / f"{cve}.json"
         if not path.exists():
-            path.write_text(json.dumps(fetch(cve, api_key)))
+            data = fetch(cve, api_key)
             time.sleep(pause)
+            if data is None:  # not cached, so a later run retries it
+                skipped.append(cve)
+                rows.append({"cve_id": cve, "cvss_v3": None, "cvss_version": None, "cvss_severity": None})
+                continue
+            path.write_text(json.dumps(data))
         rows.append({"cve_id": cve, **extract_cvss(json.loads(path.read_text()))})
         if i % 50 == 0 or i == len(cves):
             print(f"  {i}/{len(cves)} CVEs")
@@ -80,6 +95,8 @@ def main():
     df.to_csv(DATA / "cvss.csv", index=False)
     missing = df["cvss_v3"].isna().sum()
     print(f"{len(df)} CVEs -> data/cvss.csv ({missing} without a CVSS v3 score)")
+    if skipped:
+        print(f"WARNING: {len(skipped)} CVEs could not be downloaded; run the script again to retry them.")
 
 
 if __name__ == "__main__":
