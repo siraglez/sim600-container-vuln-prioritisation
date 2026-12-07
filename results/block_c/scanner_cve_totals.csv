@@ -1,0 +1,4 @@
+scanner,unique_cves
+trivy,10513
+grype,2031
+scout,1670
