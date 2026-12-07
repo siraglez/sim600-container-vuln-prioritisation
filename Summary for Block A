@@ -1,0 +1,21 @@
+## Summary
+
+Completed Block A of the container vulnerability prioritisation project.
+
+### Included
+- Pinned inventory of 30 container images for linux/amd64.
+- Trivy, Grype and Docker Scout conversion tools.
+- Automated scanning and recovery scripts.
+- Three scan repetitions per image and scanner.
+- 270 successful scan combinations.
+- 76,365 exact-deduplicated finding rows.
+- Scan manifests, timing data and scanner database snapshot evidence.
+
+### Validation
+- All 30 images passed pull and architecture validation.
+- All 270 expected scan combinations completed successfully.
+- No missing required finding fields.
+- No image digest mismatches.
+
+### Notes
+Two unsuccessful initial scan attempts were retained in the manifest and subsequently recovered successfully. Docker Scout vulnerability intelligence is service-managed and may not be historically pinnable.
