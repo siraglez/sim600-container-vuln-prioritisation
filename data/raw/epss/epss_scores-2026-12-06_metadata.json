@@ -1,0 +1,10 @@
+{
+  "source_url": "https://epss.empiricalsecurity.com/epss_scores-2026-12-06.csv.gz",
+  "snapshot_date": "2026-12-06",
+  "downloaded_at_utc": "2026-12-07T08:54:56.103313+00:00",
+  "sha256": "df26a880402215cd48a2fc63ec9c0e2b542173019d361bd56bc47a3a61aca581",
+  "comment_lines": [
+    "#model_version:v2026.06.15,score_date:2026-12-06T12:03:03Z"
+  ],
+  "rows": 419895
+}

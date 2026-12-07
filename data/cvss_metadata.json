@@ -1,0 +1,20 @@
+{
+  "findings_file": "C:\\Users\\sabin\\sim600-container-vuln-prioritisation\\data\\block_a\\findings.csv",
+  "findings_file_sha256": "116a6e01e87f0afe7607561cd9350db9b1b5d848fa0e36746a747610ff9af09c",
+  "retrieval_started_at_utc": "2026-12-07T09:04:34.964925+00:00",
+  "completed_at_utc": "2026-12-07T09:17:27.138669+00:00",
+  "api": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+  "batch_size": 100,
+  "cvss_preference": [
+    "3.1",
+    "3.0"
+  ],
+  "nvd_api_key_configured": false,
+  "requested_cve_count": 11205,
+  "cached_before_run": 39,
+  "status_counts": {
+    "retrieved_with_cvss_v3": 7166,
+    "retrieved_no_cvss_v3": 4026,
+    "no_nvd_record": 13
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "snapshot_date": "2026-12-06",
+  "method": "bulk",
+  "downloaded_at_utc": "2026-12-07T08:54:57.993199+00:00",
+  "requested_cve_count": 11205,
+  "returned_cve_count": 419895,
+  "missing_cve_count": 41,
+  "missing_cves_file": "C:\\Users\\sabin\\sim600-container-vuln-prioritisation\\data\\epss_missing_cves.csv"
+}

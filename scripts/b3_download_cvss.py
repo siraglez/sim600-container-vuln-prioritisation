@@ -1,14 +1,8 @@
-"""B3 – Get CVSS v3 base scores from the NVD CVE API 2.0.
+﻿"""Download CVSS v3 scores from NVD in batches of up to 100 CVEs."""
 
-Each CVE is downloaded once and cached in data/raw/nvd/<CVE>.json, so the script
-can be stopped and restarted. With a free API key (NVD_API_KEY in .env) it can do
-about 50 requests per 30 s; without a key only about 5 per 30 s.
-
-Output: data/cvss.csv  (cve_id, cvss_v3, cvss_version, cvss_severity)
-
-Usage: python scripts/b3_download_cvss.py [--findings PATH]
-"""
 import argparse
+import datetime as dt
+import hashlib
 import json
 import os
 import time
@@ -21,82 +15,253 @@ from common import DATA, RAW, ROOT, default_findings, load_cve_list
 
 API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 CACHE = RAW / "nvd"
+BATCH_SIZE = 100
+
+CVSS_COLUMNS = ["cve_id", "cvss_v3", "cvss_version", "cvss_severity"]
+STATUS_COLUMNS = ["cve_id", "fetch_status", "retrieved_at_utc", "nvd_total_results"]
 
 
-def extract_cvss(nvd_json: dict) -> dict:
-    """CVSS v3.1 base score, else v3.0, else empty. Prefers the NVD 'Primary' score."""
-    vulns = nvd_json.get("vulnerabilities", [])
-    if not vulns:
+def extract_cvss(payload):
+    vulnerabilities = payload.get("vulnerabilities", [])
+    if not vulnerabilities:
         return {"cvss_v3": None, "cvss_version": None, "cvss_severity": None}
-    metrics = vulns[0]["cve"].get("metrics", {})
+
+    metrics = vulnerabilities[0]["cve"].get("metrics", {})
     for key, version in (("cvssMetricV31", "3.1"), ("cvssMetricV30", "3.0")):
         entries = metrics.get(key, [])
         if entries:
-            primary = [m for m in entries if m.get("type") == "Primary"]
-            m = (primary or entries)[0]
-            data = m["cvssData"]
-            return {"cvss_v3": data["baseScore"], "cvss_version": version,
-                    "cvss_severity": data.get("baseSeverity")}
+            primary = [e for e in entries if e.get("type") == "Primary"]
+            data = (primary or entries)[0].get("cvssData", {})
+            if "baseScore" in data:
+                return {
+                    "cvss_v3": data["baseScore"],
+                    "cvss_version": version,
+                    "cvss_severity": data.get("baseSeverity"),
+                }
+
     return {"cvss_v3": None, "cvss_version": None, "cvss_severity": None}
 
 
-def fetch(cve: str, api_key: str | None) -> dict | None:
-    """Download one CVE from NVD. Retries on rate limits, timeouts and connection
-    errors; returns None if NVD still fails, so the run can continue."""
+def read_cache(cve):
+    path = CACHE / f"{cve}.json"
+    if not path.is_file():
+        return None, None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if "totalResults" not in payload or "vulnerabilities" not in payload:
+            return None, None
+        timestamp = dt.datetime.fromtimestamp(
+            path.stat().st_mtime, tz=dt.timezone.utc
+        ).isoformat()
+        return payload, timestamp
+    except (OSError, ValueError, json.JSONDecodeError):
+        print(f"Invalid cache for {cve}; it will be downloaded again.")
+        return None, None
+
+
+def write_cache(cve, payload):
+    path = CACHE / f"{cve}.json"
+    temp = path.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    temp.replace(path)
+
+
+def fetch_batch(cves, api_key, session):
     headers = {"apiKey": api_key} if api_key else {}
+    params = {"cveIds": ",".join(cves)}
+
     for attempt in range(5):
         try:
-            r = requests.get(API_URL, params={"cveId": cve}, headers=headers, timeout=60)
-        except (requests.Timeout, requests.ConnectionError) as e:
-            print(f"  {cve}: {type(e).__name__}, retrying ({attempt + 1}/5)")
-            time.sleep(10 * (attempt + 1))
-            continue
-        if r.status_code == 200:
-            return r.json()
-        if r.status_code in (403, 429, 500, 502, 503, 504):  # rate limited or busy
-            time.sleep(10 * (attempt + 1))
-            continue
-        r.raise_for_status()
-    print(f"  {cve}: NVD failed 5 times, skipped (rerun the script later to retry)")
+            response = session.get(
+                API_URL, params=params, headers=headers, timeout=90
+            )
+
+            if response.status_code == 200:
+                return response.json()
+
+            if response.status_code in (403, 429, 500, 502, 503, 504):
+                wait = 10 * (attempt + 1)
+                print(
+                    f"HTTP {response.status_code}; retry "
+                    f"{attempt + 1}/5 after {wait}s"
+                )
+                time.sleep(wait)
+                continue
+
+            response.raise_for_status()
+
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            wait = 10 * (attempt + 1)
+            print(f"{type(exc).__name__}; retry {attempt + 1}/5")
+            time.sleep(wait)
+
+        except (requests.RequestException, ValueError) as exc:
+            print(f"Batch request failed: {exc}")
+            return None
+
+    print("Batch failed after five attempts.")
     return None
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--findings", default=str(default_findings()))
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--findings", default=str(default_findings()))
+    args = parser.parse_args()
+
+    findings_path = os.path.abspath(args.findings)
+    cves = load_cve_list(findings_path)
+    if not cves:
+        raise SystemExit(f"No valid CVEs found in {findings_path}")
 
     load_dotenv(ROOT / ".env")
     api_key = os.getenv("NVD_API_KEY") or None
-    pause = 0.7 if api_key else 6.5
-    if not api_key:
-        print("No NVD_API_KEY found: running slowly (about 6 s per CVE).")
+    pause = 0.7 if api_key else 6.2
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    cves = load_cve_list(args.findings)
-    print(f"{len(cves)} CVEs, {sum((CACHE / f'{c}.json').exists() for c in cves)} already cached; "
-          f"API key: {'yes' if api_key else 'NO'}")
-    rows, skipped = [], []
-    for i, cve in enumerate(cves, 1):
-        path = CACHE / f"{cve}.json"
-        if not path.exists():
-            data = fetch(cve, api_key)
-            time.sleep(pause)
-            if data is None:  # not cached, so a later run retries it
-                skipped.append(cve)
-                rows.append({"cve_id": cve, "cvss_v3": None, "cvss_version": None, "cvss_severity": None})
-                continue
-            path.write_text(json.dumps(data))
-        rows.append({"cve_id": cve, **extract_cvss(json.loads(path.read_text()))})
-        if i % 50 == 0 or i == len(cves):
-            print(f"  {i}/{len(cves)} CVEs")
+    DATA.mkdir(parents=True, exist_ok=True)
 
-    df = pd.DataFrame(rows)
-    df.to_csv(DATA / "cvss.csv", index=False)
-    missing = df["cvss_v3"].isna().sum()
-    print(f"{len(df)} CVEs -> data/cvss.csv ({missing} without a CVSS v3 score)")
-    if skipped:
-        print(f"WARNING: {len(skipped)} CVEs could not be downloaded; run the script again to retry them.")
+    started = dt.datetime.now(dt.timezone.utc)
+    cached = {}
+    pending = []
+
+    for cve in cves:
+        payload, timestamp = read_cache(cve)
+        if payload is None:
+            pending.append(cve)
+        else:
+            cached[cve] = (payload, timestamp)
+
+    print(f"Findings file: {findings_path}")
+    print(f"Unique CVEs: {len(cves)}")
+    print(f"Already cached: {len(cached)}")
+    print(f"CVEs to retrieve: {len(pending)}")
+    print(f"Batch size: {BATCH_SIZE}")
+    print(f"Requests required: {(len(pending) + BATCH_SIZE - 1) // BATCH_SIZE}")
+    print(f"NVD API key configured: {'yes' if api_key else 'no'}")
+
+    retrieved = dict(cached)
+    failed = set()
+    batches = [
+        pending[i:i + BATCH_SIZE]
+        for i in range(0, len(pending), BATCH_SIZE)
+    ]
+
+    with requests.Session() as session:
+        for batch_number, batch in enumerate(batches, start=1):
+            payload = fetch_batch(batch, api_key, session)
+
+            if payload is None:
+                failed.update(batch)
+            else:
+                retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat()
+                returned = {}
+
+                for item in payload.get("vulnerabilities", []):
+                    cve_id = item.get("cve", {}).get("id")
+                    if cve_id in batch:
+                        returned[cve_id] = item
+
+                for cve in batch:
+                    item = returned.get(cve)
+                    if item is None:
+                        individual = {
+                            "totalResults": 0,
+                            "vulnerabilities": [],
+                        }
+                    else:
+                        individual = {
+                            "totalResults": 1,
+                            "vulnerabilities": [item],
+                        }
+
+                    write_cache(cve, individual)
+                    retrieved[cve] = (individual, retrieved_at)
+
+            print(
+                f"Batch {batch_number}/{len(batches)} completed; "
+                f"cached/retrieved: {len(retrieved)}/{len(cves)}; "
+                f"failed: {len(failed)}"
+            )
+
+            if batch_number < len(batches):
+                time.sleep(pause)
+
+    score_rows = []
+    status_rows = []
+
+    for cve in cves:
+        if cve in failed or cve not in retrieved:
+            payload = None
+            retrieved_at = None
+        else:
+            payload, retrieved_at = retrieved[cve]
+
+        if payload is None:
+            score = {
+                "cvss_v3": None,
+                "cvss_version": None,
+                "cvss_severity": None,
+            }
+            status = "fetch_failed"
+            total_results = None
+        else:
+            score = extract_cvss(payload)
+            total_results = payload.get("totalResults", 0)
+
+            if total_results == 0:
+                status = "no_nvd_record"
+            elif score["cvss_v3"] is None:
+                status = "retrieved_no_cvss_v3"
+            else:
+                status = "retrieved_with_cvss_v3"
+
+        score_rows.append({"cve_id": cve, **score})
+        status_rows.append({
+            "cve_id": cve,
+            "fetch_status": status,
+            "retrieved_at_utc": retrieved_at,
+            "nvd_total_results": total_results,
+        })
+
+    scores = pd.DataFrame(score_rows, columns=CVSS_COLUMNS)
+    statuses = pd.DataFrame(status_rows, columns=STATUS_COLUMNS)
+
+    scores.to_csv(DATA / "cvss.csv", index=False)
+    statuses.to_csv(DATA / "cvss_fetch_status.csv", index=False)
+
+    counts = statuses["fetch_status"].value_counts().to_dict()
+    findings_hash = hashlib.sha256(
+        open(findings_path, "rb").read()
+    ).hexdigest()
+
+    metadata = {
+        "findings_file": findings_path,
+        "findings_file_sha256": findings_hash,
+        "retrieval_started_at_utc": started.isoformat(),
+        "completed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "api": API_URL,
+        "batch_size": BATCH_SIZE,
+        "cvss_preference": ["3.1", "3.0"],
+        "nvd_api_key_configured": bool(api_key),
+        "requested_cve_count": len(cves),
+        "cached_before_run": len(cached),
+        "status_counts": counts,
+    }
+
+    (DATA / "cvss_metadata.json").write_text(
+        json.dumps(metadata, indent=2), encoding="utf-8"
+    )
+
+    print("\nCVSS retrieval completed.")
+    print(f"CVEs processed: {len(cves)}")
+    for status, count in sorted(counts.items()):
+        print(f"{status}: {count}")
+    print(f"CVSS output: {DATA / 'cvss.csv'}")
+    print(f"Fetch status: {DATA / 'cvss_fetch_status.csv'}")
+    print(f"Metadata: {DATA / 'cvss_metadata.json'}")
+
+    if counts.get("fetch_failed", 0):
+        print("WARNING: Some CVEs failed. Rerun to retry uncached records.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+  "source_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+  "downloaded_at_utc": "2026-12-07T08:53:02.327661+00:00",
+  "snapshot_date": "2026-12-06",
+  "sha256": "ae395f250f83324e35fc64c4622d654a16646d6e0de9db652c7c74efc796d7e6",
+  "catalogue_entries_downloaded": 1814,
+  "entries_in_snapshot": 1814
+}
