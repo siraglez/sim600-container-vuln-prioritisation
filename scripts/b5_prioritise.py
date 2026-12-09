@@ -65,7 +65,7 @@ def main():
 
     findings = pd.read_csv(args.findings, dtype=str)
     findings["cve_id"] = findings["cve_id"].str.strip().str.upper()
-    findings = findings[findings["cve_id"].str.startswith("CVE-")]
+    findings = findings[findings["cve_id"].str.fullmatch(r"CVE-\d{4}-\d{4,}", na=False)]
     # B4: a CVE counts once per image and scanner, even if several packages are affected
     lists = findings[["image", "scanner", "cve_id"]].drop_duplicates()
 
