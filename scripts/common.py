@@ -19,7 +19,7 @@ def load_cve_list(findings_path: Path) -> list[str]:
     """Unique CVE IDs (only IDs starting with 'CVE-') from a findings file."""
     df = pd.read_csv(findings_path, dtype=str)
     ids = df["cve_id"].dropna().str.strip().str.upper()
-    return sorted(ids[ids.str.startswith("CVE-")].unique())
+    return sorted(ids[ids.str.fullmatch(r"CVE-\d{4}-\d{4,}")].unique())
 
 
 def default_findings() -> Path:
