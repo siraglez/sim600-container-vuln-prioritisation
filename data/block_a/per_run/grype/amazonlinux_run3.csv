@@ -1,0 +1,13 @@
+image,digest,scanner,cve_id,package,installed_version,scanner_severity
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3527,gpgme,1.23.2-182.amzn2023.0.1,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3527,python3-gpg,1.23.2-182.amzn2023.0.1,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3573,sqlite-libs,3.40.0-1.amzn2023.0.9,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3525,krb5-libs,1.21.3-8.amzn2023.0.2,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3572,libzstd,1.5.5-1.amzn2023.0.1,MEDIUM
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3571,glibc,2.34-231.amzn2023.0.6,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3571,glibc-common,2.34-231.amzn2023.0.6,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3571,glibc-minimal-langpack,2.34-231.amzn2023.0.6,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3530,python3,3.9.25-1.amzn2023.0.11,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3530,python3-libs,3.9.25-1.amzn2023.0.11,HIGH
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3560,openssl-fips-provider-latest,1:3.5.8-1.amzn2023.0.4,MEDIUM
+amazonlinux,sha256:d72aeffe13d48b25be35854895dfacf33b42b5d308e92f626b356199be96f951,grype,ALAS2023-2026-3560,openssl-libs,1:3.5.8-1.amzn2023.0.4,MEDIUM

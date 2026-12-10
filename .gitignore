@@ -16,3 +16,16 @@ venv/
 # Large or regenerable caches
 data/raw/nvd/
 *.log
+# Raw scanner reports - preserve locally, do not commit to Git
+data/block_a/raw/
+data/pilot_block_a/raw/
+data/raw/trivy/
+data/raw/grype/
+data/raw/scout/
+
+# Temporary test and generated files
+data/patch_test/
+data/grype_control_test.json
+test_b4_logic.py
+test_b5_logic.py
+data/block_a/recovery/*.json

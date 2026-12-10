@@ -1,0 +1,4 @@
+image,digest,scanner,cve_id,package,installed_version,scanner_severity
+busybox,sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4,grype,CVE-2025-60876,busybox,1.37.0,MEDIUM
+busybox,sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4,grype,CVE-2025-46394,busybox,1.37.0,LOW
+busybox,sha256:66a6306db78bf2dbf3487f293aa8d6990d8e506fdffab9cc43fe422becf886e4,grype,CVE-2024-58251,busybox,1.37.0,LOW
