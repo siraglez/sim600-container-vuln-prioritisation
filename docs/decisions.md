@@ -21,9 +21,18 @@ Format: **ID – decision** · reason · date · who. Mark proposals as *(propos
 - **B6 – Missing values go last** in the ranking that uses them · conservative: an unscored CVE is never pushed into the top-k. Pilot: 481 CVEs (33%) had neither CVSS nor EPSS, so B10 checks the effect · *(proposed, reviewed in pilot #9)* · Sira
 - **B7 – Criterion `cvss7_epss`:** CVEs with CVSS ≥ 7.0 ranked by EPSS, followed by the remaining CVEs ranked by EPSS · all three lists have the same length · *(proposed)* · Sira
 - **B8 – KEV recall@k = KEV CVEs in top-k / KEV CVEs in that image–scanner list**, k = 10 and 20; lists with no KEV CVE are excluded from the recall and reported separately; summary = mean over images and pooled recall. **Complementary metric: KEV rank** = position of every KEV CVE in each ranking (median, mean, worst per scanner × criterion; `results/kev_ranks*.csv`), because KEV CVEs are rare in container images and recall@k is very noisy with few hits. Pilot: 1 KEV CVE in 3 images (CVE-2026-123158 in python): rank 57 by CVSS, rank 1 by EPSS and by cvss7_epss · *(proposed, reviewed in pilot #9)* · Sira
-- **B9 – Non-CVE IDs (GHSA…, TEMP-…) without a CVE alias are excluded from enrichment; their number is reported per scanner** · NVD/EPSS/KEV are keyed by CVE. Pilot: 541 of 4,441 Trivy findings were Debian `TEMP-` IDs and 2 were GHSA · *(proposed, depends on Block A – see #7)* · Sira
+- **B9 – Non-CVE IDs (GHSA, TEMP, GO, ALAS, ELSA, DLA, DSA…) without a CVE alias are excluded from enrichment; their number is reported per scanner and ID type** (`results/excluded_ids.csv`, script `b8_data_coverage.py`) · NVD/EPSS/KEV are keyed by CVE. Block A uses the CVE alias when the scanner gives one (Grype `relatedVulnerabilities`) and strips suffixes such as `CVE-2026-1965_1` (Scout); malformed IDs are also excluded by `common.load_cve_list` · *(proposed, depends on Block A – see #7)* · Sira
 - **B10 – Sensitivity analysis on scored CVEs only** (`b5_prioritise.py --scored-only`: CVEs with both CVSS v3 and EPSS) · shows whether conclusions depend on how missing values are handled (B6) · *(proposed)* · Sira
+- **B11 – Combined ranking per scanner** (`b6_combined_ranking.py`): all CVEs a scanner found in any image, each counted once, ranked with the three criteria (same ordering as B5–B7); KEV recall@10/20/50/100 = KEV CVEs in the top-k / all KEV CVEs found by that scanner, plus the rank of every KEV CVE · teacher feedback: few images contain KEV CVEs (10 KEV CVEs in 30 images), so per-image recall is undefined for most images · *(proposed)* · Sira
+- **B12 – Prospective EPSS check** (`b7_prospective_epss.py`): EPSS taken at an earlier date T0; population = CVEs with an EPSS score at T0 and not in KEV at T0; hits = CVEs added to KEV after T0 and up to the snapshot date; combined ranking per scanner · teacher feedback: EPSS partly uses exploitation evidence, so CVEs already in KEV tend to have high EPSS and EPSS looks better than it is. This checks whether EPSS anticipated later KEV additions. Limitation: CVSS comes from today's NVD, not from T0 · *(proposed, T0 to agree)* · Sira
+- **B13 – Coverage is reported per scanner** (`b8_data_coverage.py`, `results/cve_coverage.csv`): unique CVEs, with/without CVSS v3, with/without EPSS, in KEV · teacher feedback: report how many CVEs have no NVD score (B1, B6) · *(proposed)* · Sira
 
 ## Block C – Analysis
 
 - *(to be filled in by the Block C owner)*
+
+## Limitations (for the report)
+
+- **L1 – EPSS and KEV are not independent:** EPSS uses exploitation evidence, so recall of EPSS against KEV is optimistic; B12 is the prospective check.
+- **L2 – CVSS from today's NVD**, not frozen at the snapshot date; NVD keeps scoring new CVEs (e.g. 21 more CVEs had a score on 9 Dec than on 7 Dec).
+- **L3 – KEV under-reports real exploitation** and contains few CVEs found in container images.
