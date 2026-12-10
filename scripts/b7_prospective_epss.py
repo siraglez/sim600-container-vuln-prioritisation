@@ -16,8 +16,8 @@ Before running, download EPSS for T0:
   python scripts/b2_download_epss.py --date 2026-06-06 --out data/epss_t0.csv
 
 Input:  findings, data/cve_enriched.csv, data/epss_t0.csv
-Output: results/prospective_recall.csv     (t0, scanner, criterion, k, n_cves, n_kev_new, kev_in_topk, recall)
-        results/prospective_kev_ranks.csv  (t0, scanner, criterion, cve_id, kev_date_added, rank, n_cves, cvss_v3, epss_t0)
+Output: results/prospective_recall_<T0>.csv     (t0, scanner, criterion, k, n_cves, n_kev_new, kev_in_topk, recall)
+        results/prospective_kev_ranks_<T0>.csv  (t0, scanner, criterion, cve_id, kev_date_added, rank, n_cves, cvss_v3, epss_t0)
 
 Usage: python scripts/b7_prospective_epss.py [--epss-t0 PATH] [--findings PATH] [--k 10 20 50 100]
 """
@@ -81,9 +81,9 @@ def main():
 
     RESULTS.mkdir(exist_ok=True)
     rc = pd.DataFrame(recall)
-    rc.to_csv(RESULTS / "prospective_recall.csv", index=False)
+    rc.to_csv(RESULTS / f"prospective_recall_{t0}.csv", index=False)
     kr = pd.DataFrame(kev_ranks)
-    kr.to_csv(RESULTS / "prospective_kev_ranks.csv", index=False)
+    kr.to_csv(RESULTS / f"prospective_kev_ranks_{t0}.csv", index=False)
 
     if rc.empty or rc["n_kev_new"].max() == 0:
         print("No CVE in the population was added to KEV after T0 -> choose a different T0.")
