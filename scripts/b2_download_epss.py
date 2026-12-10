@@ -6,11 +6,12 @@ Method 1 (default): the daily file with scores for all CVEs
 Method 2 (fallback or --api): the FIRST API for the CVEs in the findings file
   https://api.first.org/data/v1/epss?cve=CVE-A,CVE-B&date=YYYY-MM-DD
 
-Output: data/epss.csv  (cve_id, epss, epss_percentile, epss_date)
-        data/raw/epss/ (raw daily file when method 1 is used)
+Output: data/epss.csv  (cve_id, epss, epss_percentile, epss_date); 
+other path with --out
 
-Usage: python scripts/b2_download_epss.py [--date YYYY-MM-DD] [--api] [--findings PATH]
-"""
+Usage: python scripts/b2_download_epss.py [--date YYYY-MM-DD] [--api] 
+[--findings PATH] [--out PATH]
+e.g. EPSS at an earlier date for b7:  --date 2026-06-06 --out data/epss_t0.csv"""
 import argparse
 import gzip
 import io
@@ -79,6 +80,7 @@ def main():
     ap.add_argument("--date", default=load_config()["snapshot_date"])
     ap.add_argument("--api", action="store_true", help="use the API instead of the daily file")
     ap.add_argument("--findings", default=str(default_findings()))
+    ap.add_argument("--out", default=str(DATA / "epss.csv"), help="output file")
     args = ap.parse_args()
 
     cves = load_cve_list(args.findings)
@@ -92,9 +94,8 @@ def main():
     if df is None:
         df = from_api(args.date, cves)
 
-    df = df[df["cve_id"].isin(cves)].sort_values("cve_id")
-    df.to_csv(DATA / "epss.csv", index=False)
-    print(f"{len(df)} of {len(cves)} CVEs from {args.findings} have an EPSS score -> data/epss.csv")
+    df.to_csv(args.out, index=False)
+    print(f"{len(df)} of {len(cves)} CVEs from {args.findings} have an EPSS score -> {args.out}")
 
 
 if __name__ == "__main__":
