@@ -23,6 +23,8 @@ def load_cve_list(findings_path: Path) -> list[str]:
 
 
 def default_findings() -> Path:
-    """Real findings if Block A has delivered them, otherwise the sample file."""
-    real = DATA / "findings.csv"
-    return real if real.exists() else DATA / "sample" / "findings_sample.csv"
+    """Block A findings if they exist, otherwise the sample file."""
+    for candidate in (DATA / "block_a" / "findings.csv", DATA / "findings.csv"):
+        if candidate.exists():
+            return candidate
+    return DATA / "sample" / "findings_sample.csv"
