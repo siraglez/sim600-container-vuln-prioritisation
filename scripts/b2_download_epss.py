@@ -94,6 +94,7 @@ def main():
     if df is None:
         df = from_api(args.date, cves)
 
+    df = df[df["cve_id"].isin(cves)].sort_values("cve_id")
     df.to_csv(args.out, index=False)
     print(f"{len(df)} of {len(cves)} CVEs from {args.findings} have an EPSS score -> {args.out}")
 
