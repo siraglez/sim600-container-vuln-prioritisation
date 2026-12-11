@@ -1,0 +1,53 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a261da-a6e3-79a7-a283-2a8d1704cdc0",
+  "CreatedAt": "2026-12-10T22:27:29.251637608+01:00",
+  "ArtifactID": "sha256:da93d6f3cdf0af6d4fbd980aa87f0017234e16639e6a33606756c7ceb63de284",
+  "ArtifactName": "busybox:1.35.0",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 4505600,
+    "ImageID": "sha256:95f45f955052d6485b34fb167a1b938e3dd684b4fc43115a77faf23593d4c513",
+    "DiffIDs": [
+      "sha256:e41a02dae87b9cfa96724113d920e0e3ff7070962ba6c9caa85d46af20e493e0"
+    ],
+    "RepoTags": [
+      "busybox:1.35.0"
+    ],
+    "RepoDigests": [
+      "busybox@sha256:98ad9d1a2be345201bb0709b0d38655eb1b370145c7d94ca1fe9c421f76e245a"
+    ],
+    "Reference": "busybox:1.35.0",
+    "ImageConfig": {
+      "architecture": "amd64",
+      "created": "2021-12-26T16:56:57Z",
+      "history": [
+        {
+          "created": "2021-12-26T16:56:57Z",
+          "created_by": "BusyBox 1.35.0 (glibc), Debian 12"
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:e41a02dae87b9cfa96724113d920e0e3ff7070962ba6c9caa85d46af20e493e0"
+        ]
+      },
+      "config": {
+        "Cmd": [
+          "sh"
+        ]
+      }
+    },
+    "Layers": [
+      {
+        "Size": 4505600,
+        "DiffID": "sha256:e41a02dae87b9cfa96724113d920e0e3ff7070962ba6c9caa85d46af20e493e0"
+      }
+    ]
+  }
+}

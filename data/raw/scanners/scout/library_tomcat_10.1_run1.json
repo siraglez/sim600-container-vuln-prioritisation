@@ -1,0 +1,126 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Docker Scout",
+          "informationUri": "https://docker.com/products/docker-scout",
+          "name": "docker scout",
+          "rules": [
+            {
+              "id": "GHSA-w67g-5rqw-f597",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "GHSA-w67g-5rqw-f597"
+              },
+              "helpUri": "https://scout.docker.com/v/GHSA-w67g-5rqw-f597?s=golang&n=websocket&ns=github.com%2Fgorilla&t=golang&vr=%3E%3D1.5.3%2C%3C1.5.4-0.20240701034025-d67f41855da4",
+              "help": {
+                "text": "(This report has been withdrawn with reason: \"GHSA-w67g-5rqw-f597 is an invalid third-party advisory with no CVE and inaccurate version bounds; RFC 6455 client masking mitigates proxy cache poisoning by untrusted browser scripts rather than Go clients, and Go 1.20+ auto-seeds math/rand per process\").\n",
+                "markdown": "> (This report has been withdrawn with reason: \"GHSA-w67g-5rqw-f597 is an invalid third-party advisory with no CVE and inaccurate version bounds; RFC 6455 client masking mitigates proxy cache poisoning by untrusted browser scripts rather than Go clients, and Go 1.20+ auto-seeds math/rand per process\").\n\n|                                                               |\n|Package         pkg:golang/github.com/gorilla/websocket@1.5.3  |\n|Affected range  >=1.5.3,<1.5.4-0.20240701034025-d67f41855da4   |\n|Fixed version   1.5.4-0.20240701034025-d67f41855da4            |\n"
+              },
+              "properties": {
+                "affected_version": ">=1.5.3,<1.5.4-0.20240701034025-d67f41855da4",
+                "cvssV3_severity": "UNSPECIFIED",
+                "fixed_version": "1.5.4-0.20240701034025-d67f41855da4",
+                "purls": [
+                  "pkg:golang/github.com/gorilla/websocket@1.5.3"
+                ],
+                "security-severity": "3.1",
+                "tags": [
+                  "UNSPECIFIED"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2026-97054",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2026-97054"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2026-97054?s=golang&n=stdlib&t=golang&vr=%3E%3D1.27.0-0%2C%3C1.27.4",
+              "help": {
+                "text": "For HTTP/1 servers, when MaxBytesReader's limit is exceeded, \"Connection: close\" header is automatically set without synchronization, which might race with another header being set explicitly in the server handler. As a result, an HTTP/1 server that utilizes MaxBytesReader or MaxBytesHandler can crash due to runtime panic if its handler reads the request body concurrently with writing the response header.\n",
+                "markdown": "> For HTTP/1 servers, when MaxBytesReader's limit is exceeded, \"Connection: close\" header is automatically set without synchronization, which might race with another header being set explicitly in the server handler. As a result, an HTTP/1 server that utilizes MaxBytesReader or MaxBytesHandler can crash due to runtime panic if its handler reads the request body concurrently with writing the response header.\n\n|                                          |\n|Package         pkg:golang/stdlib@1.27.3  |\n|Affected range  >=1.27.0-0,<1.27.4        |\n|Fixed version   1.27.4                    |\n"
+              },
+              "properties": {
+                "affected_version": ">=1.27.0-0,<1.27.4",
+                "cvssV3_severity": "MEDIUM",
+                "fixed_version": "1.27.4",
+                "purls": [
+                  "pkg:golang/stdlib@1.27.3"
+                ],
+                "security-severity": "5.9",
+                "tags": [
+                  "MEDIUM"
+                ]
+              }
+            }
+          ],
+          "version": "1.30.0"
+        }
+      },
+      "results": [
+        {
+          "properties": {
+            "original_source_id": "GO-2026-6278",
+            "source": "golang"
+          },
+          "ruleId": "GHSA-w67g-5rqw-f597",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "level": "none",
+          "message": {
+            "text": "Vulnerability   :GHSA-w67g-5rqw-f597                            \nSeverity        :UNSPECIFIED                                    \nPackage         :pkg:golang/github.com/gorilla/websocket@1.5.3  \nAffected range  :>=1.5.3,<1.5.4-0.20240701034025-d67f41855da4   \nFixed version   :1.5.4-0.20240701034025-d67f41855da4            \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/pebble"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/pebble"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "GO-2026-6859",
+            "source": "golang"
+          },
+          "ruleId": "CVE-2026-97054",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Vulnerability    :CVE-2026-97054            \nSeverity         :MEDIUM                    \nPackage          :pkg:golang/stdlib@1.27.3  \nAffected range   :>=1.27.0-0,<1.27.4        \nFixed version    :1.27.4                    \nEPSS Score       :0.004790                  \nEPSS Percentile  :0.430920                  \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/pebble"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/pebble"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

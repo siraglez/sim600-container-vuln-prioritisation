@@ -1,0 +1,382 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "fullName": "Docker Scout",
+          "informationUri": "https://docker.com/products/docker-scout",
+          "name": "docker scout",
+          "rules": [
+            {
+              "id": "CVE-2024-13176",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2024-13176"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2024-13176?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.18&vr=%3C3.1.8-r0",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                |\n|Package         pkg:apk/alpine/openssl@3.1.7-r0?os_name=alpine&os_version=3.18  |\n|Affected range  <3.1.8-r0                                                       |\n|Fixed version   3.1.8-r0                                                        |\n"
+              },
+              "properties": {
+                "affected_version": "<3.1.8-r0",
+                "cvssV3_severity": "MEDIUM",
+                "fixed_version": "3.1.8-r0",
+                "purls": [
+                  "pkg:apk/alpine/openssl@3.1.7-r0?os_name=alpine&os_version=3.18"
+                ],
+                "security-severity": "4.6",
+                "tags": [
+                  "MEDIUM"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2025-26519",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2025-26519"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2025-26519?s=alpine&n=musl&ns=alpine&t=apk&osn=alpine&osv=3.18&vr=%3C1.2.4-r3",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                         |\n|Package         pkg:apk/alpine/musl@1.2.4-r2?arch=x86_64&os_name=alpine&os_version=3.18  |\n|Affected range  <1.2.4-r3                                                                |\n|Fixed version   1.2.4-r3                                                                 |\n"
+              },
+              "properties": {
+                "affected_version": "<1.2.4-r3",
+                "cvssV3_severity": "HIGH",
+                "fixed_version": "1.2.4-r3",
+                "purls": [
+                  "pkg:apk/alpine/musl@1.2.4-r2?arch=x86_64&os_name=alpine&os_version=3.18"
+                ],
+                "security-severity": "8.1",
+                "tags": [
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "CVE-2024-9143",
+              "name": "OsPackageVulnerability",
+              "shortDescription": {
+                "text": "CVE-2024-9143"
+              },
+              "helpUri": "https://scout.docker.com/v/CVE-2024-9143?s=alpine&n=openssl&ns=alpine&t=apk&osn=alpine&osv=3.18&vr=%3C3.1.7-r1",
+              "help": {
+                "text": "\n",
+                "markdown": "> \n\n|                                                                                |\n|Package         pkg:apk/alpine/openssl@3.1.7-r0?os_name=alpine&os_version=3.18  |\n|Affected range  <3.1.7-r1                                                       |\n|Fixed version   3.1.7-r1                                                        |\n"
+              },
+              "properties": {
+                "affected_version": "<3.1.7-r1",
+                "cvssV3_severity": "HIGH",
+                "fixed_version": "3.1.7-r1",
+                "purls": [
+                  "pkg:apk/alpine/openssl@3.1.7-r0?os_name=alpine&os_version=3.18"
+                ],
+                "security-severity": "8.8",
+                "tags": [
+                  "HIGH"
+                ]
+              }
+            }
+          ],
+          "version": "1.30.0"
+        }
+      },
+      "results": [
+        {
+          "properties": {
+            "original_source_id": "CVE-2024-13176",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2024-13176",
+          "ruleIndex": 0,
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "Vulnerability    :CVE-2024-13176                                                  \nSeverity         :MEDIUM                                                          \nPackage          :pkg:apk/alpine/openssl@3.1.7-r0?os_name=alpine&os_version=3.18  \nAffected range   :<3.1.8-r0                                                       \nFixed version    :3.1.8-r0                                                        \nEPSS Score       :0.007490                                                        \nEPSS Percentile  :0.565430                                                        \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/ct_log_list.cnf"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/ct_log_list.cnf.dist"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/misc/CA.pl"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/misc/tsget.pl"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/openssl.cnf"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/openssl.cnf.dist"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/libcrypto.so.3"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/libssl.so.3"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/afalg.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/capi.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/loader_attic.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/padlock.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/ossl-modules/legacy.so"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2025-26519",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2025-26519",
+          "ruleIndex": 1,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2025-26519                                                           \nSeverity         :HIGH                                                                     \nPackage          :pkg:apk/alpine/musl@1.2.4-r2?arch=x86_64&os_name=alpine&os_version=3.18  \nAffected range   :<1.2.4-r3                                                                \nFixed version    :1.2.4-r3                                                                 \nEPSS Score       :0.003500                                                                 \nEPSS Percentile  :0.305750                                                                 \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/ld-musl-x86_64.so.1"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/sbin/ldconfig"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/getconf"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/getent"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/iconv"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/bin/ldd"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "properties": {
+            "original_source_id": "CVE-2024-9143",
+            "source": "alpine"
+          },
+          "ruleId": "CVE-2024-9143",
+          "ruleIndex": 2,
+          "kind": "fail",
+          "level": "error",
+          "message": {
+            "text": "Vulnerability    :CVE-2024-9143                                                   \nSeverity         :HIGH                                                            \nPackage          :pkg:apk/alpine/openssl@3.1.7-r0?os_name=alpine&os_version=3.18  \nAffected range   :<3.1.7-r1                                                       \nFixed version    :3.1.7-r1                                                        \nEPSS Score       :0.124840                                                        \nEPSS Percentile  :0.963760                                                        \n"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/apk/db/installed"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/ct_log_list.cnf"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/ct_log_list.cnf.dist"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/misc/CA.pl"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/misc/tsget.pl"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/openssl.cnf"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/etc/ssl/openssl.cnf.dist"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/libcrypto.so.3"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/lib/libssl.so.3"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/afalg.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/capi.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/loader_attic.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/engines-3/padlock.so"
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/usr/lib/ossl-modules/legacy.so"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

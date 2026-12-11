@@ -1,0 +1,308 @@
+[
+  {
+    "source": "docker.io/library/nginx:latest",
+    "repo": "library/nginx",
+    "tag": "latest",
+    "linux_amd64_digest": "sha256:54404a4fa906bf6875627a8517696cb2d0da2292b805a16969914e577d395469"
+  },
+  {
+    "source": "docker.io/library/nginx:1.25.5",
+    "repo": "library/nginx",
+    "tag": "1.25.5",
+    "linux_amd64_digest": "sha256:e688fed0b0c7513a63364959e7d389c37ac8ecac7a6c6a31455eca2f5a71ab8b"
+  },
+  {
+    "source": "docker.io/library/python:3.13-slim",
+    "repo": "library/python",
+    "tag": "3.13-slim",
+    "linux_amd64_digest": "sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d"
+  },
+  {
+    "source": "docker.io/library/python:3.11.9-slim",
+    "repo": "library/python",
+    "tag": "3.11.9-slim",
+    "linux_amd64_digest": "sha256:2856e6af199e8128161abd320575eb9b341f3b76f017b5d0c9cd364f60d8a050"
+  },
+  {
+    "source": "docker.io/library/node:22-slim",
+    "repo": "library/node",
+    "tag": "22-slim",
+    "linux_amd64_digest": "sha256:7d44e1134e45410e9d513b5b0ca605e0d5b2140eee40fcf77e85f3dded87e4ce"
+  },
+  {
+    "source": "docker.io/library/node:18.20.4-slim",
+    "repo": "library/node",
+    "tag": "18.20.4-slim",
+    "linux_amd64_digest": "sha256:e2fcec0d056452696ba94f7c478de9906be7edba79c553ca29a33038232a8e86"
+  },
+  {
+    "source": "docker.io/library/postgres:17",
+    "repo": "library/postgres",
+    "tag": "17",
+    "linux_amd64_digest": "sha256:e711be2c7ff64c9eb8883fc87571621be6caa2f943d825a49e5d20ac5b0221d7"
+  },
+  {
+    "source": "docker.io/library/postgres:15.7",
+    "repo": "library/postgres",
+    "tag": "15.7",
+    "linux_amd64_digest": "sha256:27bc23eaf07598d7d93d5c5db4a95ccd164cc7e3129af90686b35fbc93404515"
+  },
+  {
+    "source": "docker.io/library/redis:7.4",
+    "repo": "library/redis",
+    "tag": "7.4",
+    "linux_amd64_digest": "sha256:db5f4f7bb77caf012de2902f3b4667ff020a9e6b67e4216a027b58f72ba90eb4"
+  },
+  {
+    "source": "docker.io/library/redis:7.0.15",
+    "repo": "library/redis",
+    "tag": "7.0.15",
+    "linux_amd64_digest": "sha256:497aa9b1f103f2bbcb7f176465360aee4224a724b3438eb8131c94057cfb5659"
+  },
+  {
+    "source": "docker.io/library/ubuntu:24.04",
+    "repo": "library/ubuntu",
+    "tag": "24.04",
+    "linux_amd64_digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486"
+  },
+  {
+    "source": "docker.io/library/ubuntu:22.04",
+    "repo": "library/ubuntu",
+    "tag": "22.04",
+    "linux_amd64_digest": "sha256:b682e31336cc8e0a73ed91ab32b7a95e32591c5ff09994490a20accf9b3600f9"
+  },
+  {
+    "source": "docker.io/library/debian:bookworm-slim",
+    "repo": "library/debian",
+    "tag": "bookworm-slim",
+    "linux_amd64_digest": "sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f"
+  },
+  {
+    "source": "docker.io/library/debian:bullseye-slim",
+    "repo": "library/debian",
+    "tag": "bullseye-slim",
+    "linux_amd64_digest": "sha256:70509c95d1857a3704c0a5d92ee2e0adac95f612a9386889d70760bfd7c1ebba"
+  },
+  {
+    "source": "docker.io/library/alpine:3.20",
+    "repo": "library/alpine",
+    "tag": "3.20",
+    "linux_amd64_digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e"
+  },
+  {
+    "source": "docker.io/library/alpine:3.18.9",
+    "repo": "library/alpine",
+    "tag": "3.18.9",
+    "linux_amd64_digest": "sha256:d3b83042301e01a491840c524c60720ee9a00eacce990ed39278e8076bd8ce22"
+  },
+  {
+    "source": "docker.io/library/golang:1.23",
+    "repo": "library/golang",
+    "tag": "1.23",
+    "linux_amd64_digest": "sha256:e87b2a5f6df2dff71ea330d55d54f4979eb380ae58a7e3aabc9d53121243e689"
+  },
+  {
+    "source": "docker.io/library/golang:1.21.11",
+    "repo": "library/golang",
+    "tag": "1.21.11",
+    "linux_amd64_digest": "sha256:fe41ceb57e2e10a6a574d6565b8173a2b340419f5b5f72f34eb1fe0fb774414b"
+  },
+  {
+    "source": "docker.io/library/httpd:2.4",
+    "repo": "library/httpd",
+    "tag": "2.4",
+    "linux_amd64_digest": "sha256:2b01acd4a9fd067b35b1afee5f92ab814d17ef0bd772ce617f9dee79adb93b0b"
+  },
+  {
+    "source": "docker.io/library/httpd:2.4.59",
+    "repo": "library/httpd",
+    "tag": "2.4.59",
+    "linux_amd64_digest": "sha256:ec1809d8320c2139906accddfc22c34488dc7058bd1b4f32ddd94c20ceb25908"
+  },
+  {
+    "source": "docker.io/library/mariadb:11.4",
+    "repo": "library/mariadb",
+    "tag": "11.4",
+    "linux_amd64_digest": "sha256:27531ed8ecf140e69be6bbdf4f73cae8567825e6397a86d5c0507b9e64bd2b72"
+  },
+  {
+    "source": "docker.io/library/mariadb:10.11.8",
+    "repo": "library/mariadb",
+    "tag": "10.11.8",
+    "linux_amd64_digest": "sha256:3f111eec639eeb22518b22566e9241f08bf13dcd5269472d79083b9dc39d7a9f"
+  },
+  {
+    "source": "docker.io/library/mongo:8.0",
+    "repo": "library/mongo",
+    "tag": "8.0",
+    "linux_amd64_digest": "sha256:72a51205e88be11dd16c77a37b9a491ee9b5a0432dccb1968d2e020b8a360412"
+  },
+  {
+    "source": "docker.io/library/mongo:6.0.16",
+    "repo": "library/mongo",
+    "tag": "6.0.16",
+    "linux_amd64_digest": "sha256:77ed218e40d5114f1b7ec797475393ab8c050f298d2f1bdb92c876e0b1f1e6ab"
+  },
+  {
+    "source": "docker.io/library/rabbitmq:3.13",
+    "repo": "library/rabbitmq",
+    "tag": "3.13",
+    "linux_amd64_digest": "sha256:d5c647e05eebc9d42ddcd242375a55eaf5e88d2403bbdeb79a96744c532a29ba"
+  },
+  {
+    "source": "docker.io/library/memcached:1.6",
+    "repo": "library/memcached",
+    "tag": "1.6",
+    "linux_amd64_digest": "sha256:9685b0b082a391511f5a23fce944c97f1441a4d2d361b4766f7f7f2e1cdfe657"
+  },
+  {
+    "source": "docker.io/library/memcached:1.6.26",
+    "repo": "library/memcached",
+    "tag": "1.6.26",
+    "linux_amd64_digest": "sha256:405390d9c38a0e3d59f34088c2265a710da10e5e9f3cdeb4fb5264c829509aa5"
+  },
+  {
+    "source": "docker.io/library/busybox:1.36",
+    "repo": "library/busybox",
+    "tag": "1.36",
+    "linux_amd64_digest": "sha256:b7f3d86d6e84fc17718c48bcde1450807faa2d56704205c697b4bd5df7b9e29f"
+  },
+  {
+    "source": "docker.io/library/busybox:1.35.0",
+    "repo": "library/busybox",
+    "tag": "1.35.0",
+    "linux_amd64_digest": "sha256:584c3aa5ea2787155c186d156a85c380db220a8c886c01aac511b99880290010"
+  },
+  {
+    "source": "docker.io/library/mysql:9.0",
+    "repo": "library/mysql",
+    "tag": "9.0",
+    "linux_amd64_digest": "sha256:0cf8b60f74e235c4dd4beb762b10ec6da3dce30265f5f1d40c2c11fa7872ebd9"
+  },
+  {
+    "source": "docker.io/library/mysql:8.0.37",
+    "repo": "library/mysql",
+    "tag": "8.0.37",
+    "linux_amd64_digest": "sha256:2c1f9c922cd68f65ce86487a180802ee25568072f6a620689f780ebc9e2696d5"
+  },
+  {
+    "source": "docker.io/library/tomcat:10.1",
+    "repo": "library/tomcat",
+    "tag": "10.1",
+    "linux_amd64_digest": "sha256:5a62045fbc34a90011cb8488eba3e412a044aeb9aca84f5f0f0c543da3f3a0ce"
+  },
+  {
+    "source": "docker.io/library/tomcat:9.0.89",
+    "repo": "library/tomcat",
+    "tag": "9.0.89",
+    "linux_amd64_digest": "sha256:9c67b52fe9688816fbc2817e52aace26b555ef99d4bf2b4750faa14cfc76cd9d"
+  },
+  {
+    "source": "docker.io/library/php:8.3-apache",
+    "repo": "library/php",
+    "tag": "8.3-apache",
+    "linux_amd64_digest": "sha256:0d91a3b2c8d2c0510c8b4911ba660f145a0ea2ce1938f548cd7899e4d1cf7c2f"
+  },
+  {
+    "source": "docker.io/library/php:8.1.29-apache",
+    "repo": "library/php",
+    "tag": "8.1.29-apache",
+    "linux_amd64_digest": "sha256:d9baaaa7aae8361ef4b8fc64d3a1bf01d23b050a4f54b51fb4a1d28d283e4b5c"
+  },
+  {
+    "source": "docker.io/library/ruby:3.3-slim",
+    "repo": "library/ruby",
+    "tag": "3.3-slim",
+    "linux_amd64_digest": "sha256:bf267183e1982e6d6a0f6798cc2b8391c15a3b029573d1db2cb9835842c594b5"
+  },
+  {
+    "source": "docker.io/library/ruby:3.1.6-slim",
+    "repo": "library/ruby",
+    "tag": "3.1.6-slim",
+    "linux_amd64_digest": "sha256:9a601579171524559bdb1dd1cbad8d109eb2510b6673e59b346c6807b4c7719a"
+  },
+  {
+    "source": "docker.io/library/rust:1.80-slim",
+    "repo": "library/rust",
+    "tag": "1.80-slim",
+    "linux_amd64_digest": "sha256:a5ec1fc7928df7d24504ba8d0e7d9d096513736c5e1b6ac2eac686324a7419a7"
+  },
+  {
+    "source": "docker.io/library/rust:1.75.0-slim",
+    "repo": "library/rust",
+    "tag": "1.75.0-slim",
+    "linux_amd64_digest": "sha256:e7ec82832d1ecd4fb18f7f422631df20b3c026fe5b8910a69a59df0b1436047f"
+  },
+  {
+    "source": "docker.io/library/erlang:27",
+    "repo": "library/erlang",
+    "tag": "27",
+    "linux_amd64_digest": "sha256:b74ecf6600ca95bc39aa40f72bf1ab81e6f449baf9f1960c87d2df203096a23a"
+  },
+  {
+    "source": "docker.io/library/erlang:25.3.2",
+    "repo": "library/erlang",
+    "tag": "25.3.2",
+    "linux_amd64_digest": "sha256:3fb3bffbdd99e6f55049156a1cef05732a2d2ffd50057cb15916d667c6b5f02a"
+  },
+  {
+    "source": "docker.io/library/haproxy:3.0",
+    "repo": "library/haproxy",
+    "tag": "3.0",
+    "linux_amd64_digest": "sha256:d08c5033d1604ad0e5aeaeab32b01d85b4add96b1789a8423440648cf37b31f6"
+  },
+  {
+    "source": "docker.io/library/haproxy:2.8.9",
+    "repo": "library/haproxy",
+    "tag": "2.8.9",
+    "linux_amd64_digest": "sha256:cb4458b80b0be5054963256ccc655d4303d275ace78fbd0f561146d5f885c08d"
+  },
+  {
+    "source": "docker.io/library/wordpress:6.6",
+    "repo": "library/wordpress",
+    "tag": "6.6",
+    "linux_amd64_digest": "sha256:1f55c708b2a632ac1cb3a8b749c982780958b5ef8f99823b60bee5033f8ed65f"
+  },
+  {
+    "source": "docker.io/library/ghost:5",
+    "repo": "library/ghost",
+    "tag": "5",
+    "linux_amd64_digest": "sha256:db4c990b507f9063e9e1428ea59867bf39f5ebad42246eb1b17cf00ed8b4ac0b"
+  },
+  {
+    "source": "docker.io/library/registry:2",
+    "repo": "library/registry",
+    "tag": "2",
+    "linux_amd64_digest": "sha256:46faa9a1ae6813194b53921a370f2f4f8c5e1aae228a89bceafef5847a6a3278"
+  },
+  {
+    "source": "docker.io/library/registry:2.8.3",
+    "repo": "library/registry",
+    "tag": "2.8.3",
+    "linux_amd64_digest": "sha256:46faa9a1ae6813194b53921a370f2f4f8c5e1aae228a89bceafef5847a6a3278"
+  },
+  {
+    "source": "docker.io/library/traefik:v3.1",
+    "repo": "library/traefik",
+    "tag": "v3.1",
+    "linux_amd64_digest": "sha256:8516638b18e67e999d293e4ff0e5baf7807674cd4bdd3d36d448497bcbf0a174"
+  },
+  {
+    "source": "docker.io/library/traefik:v2.11.3",
+    "repo": "library/traefik",
+    "tag": "v2.11.3",
+    "linux_amd64_digest": "sha256:f98d32484f1bbc49350f5b393833250cbb2e2448e361aaf5aaf8fd327b911011"
+  },
+  {
+    "source": "docker.io/library/caddy:2.8",
+    "repo": "library/caddy",
+    "tag": "2.8",
+    "linux_amd64_digest": "sha256:b95ed06fbc6d74d24a40902090c8cc6086ce7d08ba60a3a7e8e62bf164a9d7bb"
+  },
+  {
+    "source": "docker.io/library/caddy:2.7.6",
+    "repo": "library/caddy",
+    "tag": "2.7.6",
+    "linux_amd64_digest": "sha256:7b51768d110708c44179dc299884e9ee73d243a37abccce2dc796abc36371a38"
+  }
+]

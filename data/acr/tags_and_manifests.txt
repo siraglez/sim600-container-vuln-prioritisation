@@ -1,0 +1,132 @@
+=== library/alpine ===
+Result
+--------
+3.18.9
+3.20
+=== library/busybox ===
+Result
+--------
+1.35.0
+1.36
+=== library/caddy ===
+Result
+--------
+2.7.6
+2.8
+=== library/debian ===
+Result
+-------------
+bookworm-slim
+bullseye-slim
+=== library/erlang ===
+Result
+--------
+25.3.2
+27
+=== library/ghost ===
+Result
+--------
+5
+=== library/golang ===
+Result
+--------
+1.21.11
+1.23
+=== library/haproxy ===
+Result
+--------
+2.8.9
+3.0
+=== library/httpd ===
+Result
+--------
+2.4
+2.4.59
+=== library/mariadb ===
+Result
+--------
+10.11.8
+11.4
+=== library/memcached ===
+Result
+--------
+1.6
+1.6.26
+=== library/mongo ===
+Result
+--------
+6.0.16
+8.0
+=== library/mysql ===
+Result
+--------
+8.0.37
+9.0
+=== library/nginx ===
+Result
+--------
+1.25.5
+latest
+=== library/node ===
+Result
+------------
+18.20.4-slim
+22-slim
+=== library/php ===
+Result
+-------------
+8.1.29-apache
+8.3-apache
+=== library/postgres ===
+Result
+--------
+15.7
+17
+=== library/python ===
+Result
+-----------
+3.11.9-slim
+3.13-slim
+=== library/rabbitmq ===
+Result
+--------
+3.13
+=== library/redis ===
+Result
+--------
+7.0.15
+7.4
+=== library/registry ===
+Result
+--------
+2
+2.8.3
+=== library/ruby ===
+Result
+----------
+3.1.6-slim
+3.3-slim
+=== library/rust ===
+Result
+-----------
+1.75.0-slim
+1.80-slim
+=== library/tomcat ===
+Result
+--------
+10.1
+9.0.89
+=== library/traefik ===
+Result
+--------
+v2.11.3
+v3.1
+=== library/ubuntu ===
+Result
+--------
+22.04
+24.04
+=== library/wordpress ===
+Result
+--------
+6.6
