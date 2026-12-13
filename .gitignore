@@ -16,3 +16,4 @@ venv/
 # Large or regenerable caches
 data/raw/nvd/
 *.log
+data/raw/scanners/**/*.json
