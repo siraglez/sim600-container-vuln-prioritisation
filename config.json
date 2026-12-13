@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-08",
+  "snapshot_date": "2026-12-10",
   "platform": "linux/amd64",
   "scanners": [
     "trivy",
@@ -15,6 +15,5 @@
   "top_k": [
     10,
     20
-  ],
-  "snapshot_data": "2026-12-10"
+  ]
 }
