@@ -1,0 +1,9 @@
+scanner,id_type,unique_ids,finding_rows
+all,BSA,1,1
+all,GHSA,45,61
+all,GMS,1,1
+all,GO,1,6
+scout,BSA,1,1
+scout,GHSA,45,61
+scout,GMS,1,1
+scout,GO,1,6
