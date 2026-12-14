@@ -1,0 +1,7 @@
+scanner_a,scanner_b,package_scope,images_compared,images_with_defined_jaccard,mean_jaccard,median_jaccard
+grype,scout,all_packages,51,51,0.5929447822193016,0.6602870813397129
+grype,scout,excluding_linux_libc_dev,51,51,0.5929447822193016,0.6602870813397129
+trivy,grype,all_packages,51,51,0.6055182898900201,0.7232142857142857
+trivy,grype,excluding_linux_libc_dev,51,51,0.7737902166363038,0.8297872340425532
+trivy,scout,all_packages,51,49,0.5982029606159255,0.6842105263157895
+trivy,scout,excluding_linux_libc_dev,51,49,0.7358835072491967,0.7722308892355694
