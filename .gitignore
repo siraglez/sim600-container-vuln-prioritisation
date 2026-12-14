@@ -16,3 +16,8 @@ venv/
 # Large or regenerable caches
 data/raw/nvd/
 *.log
+data/raw/scanners/**/*.json
+data/raw/scanners/grype
+data/raw/scanners/scout
+data/raw/scanners/trivy
+data/raw/scanners/sim600-scanner-data-2026-12-13.tar.gz.zip

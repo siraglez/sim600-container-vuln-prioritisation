@@ -1,0 +1,10 @@
+scanner,criterion,kev_cves,median_rank,mean_rank,worst_rank
+grype,cvss,30,39.5,59.5,222
+grype,cvss7_epss,30,2.0,16.1,189
+grype,epss,30,2.0,5.233333333333333,32
+scout,cvss,35,49.0,60.0,295
+scout,cvss7_epss,35,1.0,17.62857142857143,253
+scout,epss,35,1.0,4.8,32
+trivy,cvss,101,1022.0,1197.4059405940593,4138
+trivy,cvss7_epss,101,31.0,553.3465346534654,4058
+trivy,epss,101,36.0,146.94059405940595,1488
