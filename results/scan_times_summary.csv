@@ -1,0 +1,4 @@
+scanner,images,mean_seconds,median_seconds,min_seconds,max_seconds
+grype,51,0.1313235294117647,0.1306,0.0913,0.1792
+scout,51,1.079872549019608,1.0653,0.8159,1.398
+trivy,51,13.25281176470588,5.7194,0.3659,68.6295
