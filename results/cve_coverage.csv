@@ -1,0 +1,5 @@
+scanner,unique_cves,with_cvss_v3,without_cvss_v3,with_epss,without_epss,in_kev
+all,14348,10504,3844,14278,70,25
+grype,3169,2935,234,3129,40,9
+scout,2750,2544,206,2690,60,10
+trivy,13867,10097,3770,13821,46,21
