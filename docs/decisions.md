@@ -9,14 +9,14 @@ Format: **ID – decision** · reason · date · who. Mark proposals as *(propos
 
 ## Block A – Scanning
 
-- *(to be filled in by the Block A owner: scanner versions, database update, how GHSA IDs are handled, duplicates…)*
-
 ### 1. Dataset & Snapshot Window
+
 - **Candidate & Scanned Corpus:** Evaluated a 60-image candidate set (`images_60.txt`) spanning current tags and 1–2 year older tags across official Docker Hub repositories (`library/*`). Images that failed manifest resolution or pull availability were logged in `logs/pull_failures.txt`, resulting in the verified local scan target list (`logs/scan_targets.txt`).
 - **Fixed Snapshot Date:** Recorded `2026-12-10` (`logs/snapshot.txt`) as the canonical data-collection snapshot date so local scans, ACR rescans, and downstream threat-intelligence feeds (NVD CVSS, FIRST EPSS, CISA KEV) align to a single point in time.
 - **Image Digest Pinning:** Pinned image digests (`sha256:...`) in `logs/images_60_pinned.json` and populated the `digest` column for every normalised row so findings are tied to immutable image manifests rather than mutable tags.
 
 ### 2. Scanner Selection & Execution Protocol
+
 - **Local Scanners Evaluated:** Benchmarked **Trivy**, **Grype**, and **Docker Scout** locally against cached container images to avoid Docker Hub unauthenticated pull rate limits (`429 toomanyrequests`) during repeated runs.
 - **3-Repetition Timing Protocol:** Executed 3 independent scan runs (`run1`–`run3`) per `(image, scanner)` pair and recorded wall-clock durations (`image,scanner,run,duration_sec`) in `logs/scan_times.csv` for mean ± SD latency reporting.
 - **Database & Output Format Controls:**
@@ -24,9 +24,11 @@ Format: **ID – decision** · reason · date · who. Mark proposals as *(propos
   - **Docker Scout:** Invoked `docker scout cves --format sarif <image>` so vulnerability reports are emitted as structured SARIF 2.1.0 JSON rather than default plain-text CLI output.
 
 ### 3. Cloud Registry Verification (Azure Container Registry)
+
 - **ACR Baseline:** Imported and rescanned target images in Azure Container Registry (`sim600conre.azurecr.io`, Basic tier, resource group `sim600-container-vuln-prioritisation`), archiving tag and manifest verification records (`logs/final_acr_tags.txt` / `data/acr/`) prior to resource group deletion.
 
 ### 4. Findings Normalisation & CVE Alias Resolution
+
 - **Common Findings Schema:** Normalised raw scanner reports into `data/findings.csv` matching `data/sample/findings_sample.csv`:
   `image,digest,scanner,cve_id,package,installed_version,scanner_severity`
 - **Grype & Advisory Alias Resolution:** Resolved non-CVE primary identifiers (such as `GHSA-...`) to canonical `CVE-...` IDs by inspecting `vulnerability.relatedVulnerabilities` (Grype) and advisory alias lists (Trivy/Scout) before cross-scanner overlap analysis.
