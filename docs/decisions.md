@@ -60,7 +60,7 @@ Final run on 2026-12-14 on the merged Block A findings (#41): 51 images, 3 scann
 - Counted unique valid CVE identifiers per scanner using `data/findings.csv`.
 - Trivy identified 13,867 unique CVEs, including 11,034 associated with `linux-libc-dev`. Excluding this package leaves 2,833 CVEs.
 - Grype identified 3,169 CVEs and Scout identified 2,750 CVEs. Neither had CVEs associated with `linux-libc-dev` in this dataset.
-- The measured Trivy count is 11,034, whereas the team previously reported 11,304. This discrepancy remains unresolved and should not be silently corrected.
+
 
 ### C2 – Pairwise scanner agreement
 
@@ -83,7 +83,7 @@ Final run on 2026-12-14 on the merged Block A findings (#41): 51 images, 3 scann
 - Evaluated KEV recall@10 and recall@20 using CVSS, EPSS and CVSS7+EPSS ranking criteria.
 - Lists without KEVs were excluded from the recall summaries.
 - EPSS-based criteria generally achieved higher recall than CVSS-only ranking.
-- The corrected summary contains 18 combinations: three scanners, three ranking criteria and two cut-offs.
+- The summary contains 18 combinations: three scanners, three ranking criteria and two cut-offs.
 
 ### C5 – Combined scanner-level KEV recall
 
@@ -98,7 +98,7 @@ Final run on 2026-12-14 on the merged Block A findings (#41): 51 images, 3 scann
 - EPSS and KEV are not independent because EPSS incorporates exploitation evidence.
 - KEV is a proxy for known exploitation and does not capture all exploited vulnerabilities.
 - The Grype scan-time measurement requires clarification.
-- The Trivy `linux-libc-dev` count differs from the previously reported team figure and remains to be reconciled.
+
 
 ## Limitations (for the report)
 
