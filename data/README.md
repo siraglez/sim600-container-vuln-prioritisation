@@ -2,35 +2,32 @@
 
 These files connect the three blocks. Changing a column name or format requires agreement in the group.
 
-## data/images.csv (Block A)
+## logs/images_60_pinned.json and logs/scan_targets.txt (Block A)
 
-| column | type | example |
-| --- | --- | --- |
-| image | str | nginx |
-| tag | str | 1.27 |
-| digest | str | sha256:… |
-| pulls | int | 1000000000 |
+- `images_60.txt`: candidate list (60 images, current and older tags)
+- `logs/images_60_pinned.json`: repository, tag and `linux/amd64` digest of every image
+- `logs/scan_targets.txt`: the 51 images that were scanned; failed pulls in `logs/pull_failures.txt`
 
 ## data/findings.csv (Block A) – one row = one vulnerability found by one scanner in one image
 
 | column | type | example | notes |
 | --- | --- | --- | --- |
-| image | str | nginx | same name as in images.csv |
+| image | str | nginx | repository:tag, e.g. nginx:1.25.5 |
 | digest | str | sha256:… | |
 | scanner | str | trivy / grype / scout | lower case |
-| cve_id | str | CVE-2024-12345 | non-CVE IDs (e.g. GHSA-…) kept as they are |
+| non-CVE IDs mapped to their CVE alias when available (decision B9) | str | CVE-2024-12345 | non-CVE IDs (e.g. GHSA-…) kept as they are |
 | package | str | openssl | |
 | installed_version | str | 3.0.11-1 | |
 | scanner_severity | str | HIGH | as reported by the scanner |
 
-## data/scan_times.csv (Block A)
+## logs/scan_times.csv (Block A)
 
 | column | type | example |
 | --- | --- | --- |
-| image | str | nginx |
+| image | str | nginx:1.25.5 |
 | scanner | str | trivy |
 | run | int | 1 |
-| seconds | float | 12.4 |
+| duration_sec | float | 12.4 |
 
 ## data/kev.csv, data/epss.csv, data/cvss.csv (Block B, intermediate)
 
@@ -55,3 +52,15 @@ These files connect the three blocks. Changing a column name or format requires 
 - `rankings.csv`: image, scanner, criterion, rank, cve_id, cvss_v3, epss, in_kev
 - `kev_recall.csv`: image, scanner, criterion, k, n_cves, n_kev, kev_in_topk, recall
 - `kev_recall_summary.csv`: scanner, criterion, k, images_with_kev, mean_recall, pooled_recall
+- `kev_ranks.csv`, `kev_ranks_summary.csv`: position of every KEV CVE (B8)
+- `*_scored.csv`: same tables for CVEs with both CVSS and EPSS (B10)
+- `combined_recall.csv`, `combined_kev_ranks.csv`: one ranking per scanner over all images (B11)
+- `prospective_recall_<T0>.csv`, `prospective_kev_ranks_<T0>.csv`: EPSS at T0 vs. later KEV additions (B12)
+- `cve_coverage.csv`, `excluded_ids.csv`: CVSS/EPSS/KEV coverage and excluded IDs (B13)
+
+## results/ (Block C)
+
+- `cve_counts.csv`: unique CVEs per scanner, with and without `linux-libc-dev`
+- `jaccard_per_image.csv`, `jaccard_summary.csv`: pairwise Jaccard per image and summary
+- `scan_times_run1.csv`, `scan_times_summary.csv`: scan times of run 1
+- `RESULTS.md` and `results/figures/`: summary tables and figures
