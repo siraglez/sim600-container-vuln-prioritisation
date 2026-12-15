@@ -113,5 +113,4 @@ Grype's unusually low recorded scan time requires verification.
 - EPSS and KEV are not independent.
 - KEV does not represent every exploited vulnerability.
 - CVSS scores were not frozen to the scan snapshot date.
-- The Trivy linux-libc-dev count discrepancy remains unresolved.
 - Grype scan-time measurement requires clarification.
