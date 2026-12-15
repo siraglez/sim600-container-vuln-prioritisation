@@ -1,0 +1,4 @@
+scanner,total_unique_cves,linux_libc_dev_cves,cves_exclusive_to_linux_libc_dev,cves_in_both_package_groups,remaining_after_exclusion
+grype,3169,0,0,0,3169
+scout,2750,0,0,0,2750
+trivy,13867,11034,11034,0,2833

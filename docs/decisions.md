@@ -55,7 +55,50 @@ Final run on 2026-12-14 on the merged Block A findings (#41): 51 images, 3 scann
 
 ## Block C – Analysis
 
-- *(to be filled in by the Block C owner)*
+### C1 – CVE counts and package exclusion
+
+- Counted unique valid CVE identifiers per scanner using `data/findings.csv`.
+- Trivy identified 13,867 unique CVEs, including 11,034 associated with `linux-libc-dev`. Excluding this package leaves 2,833 CVEs.
+- Grype identified 3,169 CVEs and Scout identified 2,750 CVEs. Neither had CVEs associated with `linux-libc-dev` in this dataset.
+
+
+### C2 – Pairwise scanner agreement
+
+- Used Jaccard similarity to compare scanner CVE sets per image, both with all packages and after excluding `linux-libc-dev`.
+- Mean Jaccard similarity:
+  - Trivy–Grype: 0.606 with all packages and 0.774 after exclusion.
+  - Trivy–Scout: 0.598 with all packages and 0.736 after exclusion.
+  - Grype–Scout: 0.593 in both analyses.
+- Two Trivy–Scout image comparisons had empty unions, so Jaccard was undefined for those images and excluded from the mean.
+- Package exclusion substantially increases measured agreement between Trivy and the other scanners.
+
+### C3 – Scan-time analysis
+
+- Analysed run 1 only because runs 2 and 3 were reported as cached.
+- Mean scan times: Trivy 13.253 seconds, Scout 1.080 seconds and Grype 0.131 seconds across 51 images per scanner.
+- Grype's unusually low recorded duration requires verification with the person responsible for timing measurements before drawing firm performance conclusions.
+
+### C4 – Per-image KEV recall
+
+- Evaluated KEV recall@10 and recall@20 using CVSS, EPSS and CVSS7+EPSS ranking criteria.
+- Lists without KEVs were excluded from the recall summaries.
+- EPSS-based criteria generally achieved higher recall than CVSS-only ranking.
+- The summary contains 18 combinations: three scanners, three ranking criteria and two cut-offs.
+
+### C5 – Combined scanner-level KEV recall
+
+- Evaluated combined rankings using recall@10, @20, @50 and @100.
+- At recall@10, CVSS achieved 0% for all scanners.
+- EPSS achieved 55.6% for Grype, 60.0% for Scout and 19.0% for Trivy.
+- At recall@100, EPSS achieved 88.9% for Grype, 90.0% for Scout and 38.1% for Trivy.
+- CVSS7+EPSS achieved 52.4% for Trivy at recall@100, compared with 38.1% for EPSS.
+
+### C6 – Limitations
+
+- EPSS and KEV are not independent because EPSS incorporates exploitation evidence.
+- KEV is a proxy for known exploitation and does not capture all exploited vulnerabilities.
+- The Grype scan-time measurement requires clarification.
+
 
 ## Limitations (for the report)
 
